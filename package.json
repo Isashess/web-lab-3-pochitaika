@@ -1,0 +1,20 @@
+{
+  "name": "pochitaika",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "admin": "node admin.js",
+    "demo": "node demo.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "connect-mongo": "^6.0.0",
+    "ejs": "^3.1.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mongodb": "^7.10.1",
+    "mongodb-memory-server-core": "^12.0.0",
+    "mongoose": "^9.13.6"
+  }
+}

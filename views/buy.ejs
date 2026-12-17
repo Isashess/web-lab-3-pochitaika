@@ -1,0 +1,3 @@
+<div class="line"><strong><%= book.price %> ₽</strong>
+<% if(book.available){ %><button class="button" data-add="<%= book.id %>">В корзину</button>
+<% }else{ %>Нет в наличии<% } %></div>

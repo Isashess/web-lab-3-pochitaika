@@ -1,0 +1,24 @@
+<div class="section container">
+<h1>Каталог</h1>
+<form class="line" action="/catalog" role="search">
+<input type="search" aria-label="Поиск книг" placeholder="Поиск книг" name="q" value="<%= q %>" required maxlength="80">
+<button class="button">Найти</button><% if(q){ %><a href="/catalog">Все книги</a><% } %>
+</form>
+<% if(!books.length){ %><p>Книг по этому запросу нет. Попробуйте другое слово.</p><% }else{ %>
+<nav class="pills">
+<% for(const g of genres){ if(books.some(b=>b.category_id.equals(g._id))){ %>
+<a href="#<%= g.alias %>"><%= g.name %></a><% }} %><a href="#price">Прайс-лист</a></nav>
+<% for(const g of genres){ const list=books.filter(b=>b.category_id.equals(g._id)); if(!list.length) continue %>
+<section class="section" id="<%= g.alias %>"><h2><%= g.name %></h2>
+<div class="grid">
+<% for(const book of list){ %>
+<article class="book">
+<a href="/book/<%= book.id %>"><div class="book__cover book__cover_<%= g.color %>">
+<img src="<%= book.image %>" alt="Обложка книги «<%= book.name %>»"></div>
+<h3 class="book__title"><%= book.name %></h3></a>
+<p class="book__author"><%= book.author %></p><%- include('buy',{book}) %>
+</article><% } %></div></section><% } %>
+<h2 id="price">Прайс-лист</h2>
+<table class="price"><thead><tr><th>Название</th><th>Цена</th></tr></thead><tbody>
+<% for(const b of books){ %><tr><td><%= b.name %></td><td><%= b.price %> ₽</td></tr><% } %>
+</tbody></table><% } %></div>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf" content="<%= csrf %>">
+  <title><%= title %> — Почитай'ка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="/" aria-label="Почитай'ка — главная">Почитай'ка<span>.</span></a>
+      <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="/catalog">Каталог</a>
+        <a class="nav__link" href="/authors">Авторы</a>
+        <a class="nav__link" href="/contacts">Контакты</a>
+        <% if(user?.role==='admin'){ %><a class="nav__link" href="/admin">Управление</a><% } %>
+        <a class="nav__link nav__link_action" href="/account">Кабинет</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">

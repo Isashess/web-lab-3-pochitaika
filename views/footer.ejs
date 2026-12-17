@@ -1,0 +1,38 @@
+  </main>
+<button class="basket" aria-label="Открыть корзину" data-open><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M2 3h3l3 13h11l2-9H6"/>
+  <circle cx="9.5" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+</svg><b id="count" hidden>0</b></button>
+<dialog id="basket" aria-labelledby="cart-title">
+  <button class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
+  <h2 id="cart-title">Корзина</h2><div id="items"></div><p id="total"></p>
+  <% if(user){ %><button class="button" id="order">Оформить учебный заказ</button>
+  <% }else{ %><a class="button" href="/account">Войти для оформления</a><% } %>
+</dialog>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="logo" href="/">Почитай'ка<span>.</span></a>
+        <p>Учебный книжный магазин русской классики.</p>
+      <a href="/policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="/policy.txt" download>Скачать</a></div>
+      <div class="footer__links">
+        <strong>Магазин</strong>
+        <a href="/">Главная</a>
+        <a href="/authors">Авторы</a>
+      </div>
+      <div class="footer__links">
+        <strong>Каталог</strong>
+        <a href="/catalog#novels">Романы</a>
+        <a href="/catalog#stories">Повести и рассказы</a>
+        <a href="/catalog#plays">Пьесы</a>
+      </div>
+      <div class="footer__links">
+        <strong>Помощь</strong>
+        <a href="/contacts">Контакты</a>
+        <a href="/contacts#feedback">Написать в магазин</a>
+        <a href="/account">Личный кабинет</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<section class="section container">
+<h1>Личный кабинет</h1>
+<div class="forms">
+<form class="form form-panel" data-api="login" method="post">
+  <h2>Вход</h2>
+  <label>Электронная почта<input type="email" name="email" required autocomplete="email"></label>
+  <div><label for="password-input">Пароль</label>
+  <div class="secret"><input id="password-input" type="password" name="password" required minlength="8" autocomplete="current-password"><%- include('eye') %></div></div>
+  <button class="button">Войти</button>
+</form>
+<form class="form form-panel" data-api="register" method="post">
+  <h2>Регистрация</h2>
+  <label>Имя<input name="name" minlength="2" maxlength="60" required autocomplete="name"></label>
+  <label>Электронная почта<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+  <%- include('password') %>
+  <div class="consent">
+    <input id="consent" type="checkbox" name="consent" required>
+    <label for="consent">Соглашаюсь на обработку персональных данных в соответствии с <a href="/policy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.</label>
+  </div>
+  <button class="button">Зарегистрироваться</button>
+</form>
+</div></section>

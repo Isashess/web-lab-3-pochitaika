@@ -1,0 +1,14 @@
+<% const portraits = {
+  'Фёдор Достоевский':'Dostoevsky','Лев Толстой':'Tolstoy','Михаил Булгаков':'Bulgakov',
+  'Александр Пушкин':'Pushkin','Николай Гоголь':'Gogol','Иван Тургенев':'Turgenev',
+  'Антон Чехов':'Chekhov','Александр Островский':'Ostrovsky'
+} %>
+<section class="section container"><h1>Авторы</h1><div class="grid">
+<% for(const b of authors){ %>
+<article class="author">
+<% if(Object.hasOwn(portraits,b.author)){ %>
+<img class="portrait" src="/images/authors/<%= portraits[b.author] %>.jpg" alt="Портрет писателя <%= b.author %>">
+<% } %>
+<h2><%= b.author %></h2><p><%= b.bio %></p>
+<a href="/catalog?q=<%= encodeURIComponent(b.author) %>">Книги автора →</a></article>
+<% } %></div></section>

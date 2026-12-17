@@ -1,0 +1,8 @@
+<article class="section container">
+<a href="/catalog">← Каталог</a>
+<div class="forms"><div class="book__cover book__cover_rose"><img src="<%= book.image %>" alt="<%= book.name %>"></div>
+<div><h1><%= book.name %></h1><strong><%= book.author %></strong>
+<p><%= book.description %></p>
+<p>Издательство — <%= book.manufacturer_id.name %></p>
+<% for(const p of props){ %><p><%= p.property_name %> — <%= p.property_value %></p><% } %>
+<%- include('buy') %></div></div></article>

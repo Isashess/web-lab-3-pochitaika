@@ -1,0 +1,57 @@
+<section class="section container account">
+<h1>Личный кабинет</h1>
+<div class="line"><strong><%= user.name %></strong><button class="button" data-open>Корзина</button>
+<form data-api="logout"><button class="button">Выйти</button></form></div>
+<nav class="pills"><a href="#orders">Заказы</a><a href="#feedback">Обращения</a><a href="#history">Журнал действий</a></nav><div class="forms">
+<form class="form form-panel" data-api="profile" data-method="PUT" method="post">
+  <h2>Профиль</h2>
+  <label>Имя<input name="name" value="<%= user.name %>" minlength="2" maxlength="60" required></label>
+  <label>Электронная почта<input type="email" name="email" value="<%= user.email %>" maxlength="254" required></label>
+  <button class="button">Сохранить</button>
+</form>
+<form class="form form-panel" data-api="password" method="post">
+  <h2>Смена пароля</h2>
+  <div><label for="old-input">Текущий пароль</label>
+  <div class="secret"><input id="old-input" type="password" name="old" autocomplete="current-password" required><%- include('eye') %></div></div>
+  <%- include('password') %>
+  <button class="button">Изменить пароль</button>
+</form></div>
+<% const money = n=>n.toLocaleString('ru-RU')+' ₽'
+   const when = d=>d.toLocaleString('ru-RU',{dateStyle:'long',timeStyle:'short'}) %>
+<section class="section" id="orders">
+  <h2>Мои заказы</h2>
+  <% if(!orders.length){ %><p>Здесь появятся оформленные заказы. <a href="/catalog">Выбрать книгу</a></p><% } %>
+  <% for(const order of orders){ %>
+    <article class="record">
+      <div class="between"><strong>Заказ № <%= order.id.slice(-6).toUpperCase() %></strong><time><%= when(order.created_at) %></time></div>
+      <% for(const i of order.items){ %>
+        <div class="between purchase">
+          <div><%= i.name %><small><%= i.quantity %> шт. × <%= money(i.price) %></small></div>
+          <strong><%= money(i.price*i.quantity) %></strong>
+        </div>
+      <% } %>
+      <div class="between sum"><strong>Итого</strong><strong><%= money(order.total) %></strong></div>
+    </article>
+  <% } %>
+</section>
+<section class="section" id="feedback">
+  <div class="between"><h2>Мои обращения</h2><a href="/contacts#feedback">Написать в магазин →</a></div>
+  <% if(!feedback.length){ %><p>Вы ещё не писали в магазин. Здесь появятся ваши сообщения и статус каждого обращения.</p><% } %>
+  <% for(const f of feedback){ %>
+    <article class="record">
+      <div class="between"><strong><%= f.subject %></strong><span class="state <%= f.status %>"><%= statuses[f.status] %></span></div>
+      <p><%= f.message %></p><time><%= when(f.created_at) %></time>
+      <% if(f.rating){ %> · Ваша оценка <%= f.rating %> из 5<% } %>
+    </article>
+  <% } %>
+</section>
+<% if(viewed.length){ %><h2>Недавно просмотренные</h2><div class="pills">
+<% for(const b of viewed){ %><a href="/book/<%= b.id %>"><%= b.name %></a><% } %></div><% } %>
+<% if(queries.length){ %><p>Последние запросы — <%= queries.join(', ') %></p><% } %>
+<section class="section" id="history">
+  <h2>Журнал действий</h2>
+  <% for(const a of history){ %>
+    <div class="between event"><span><%= a.action %></span><time><%= when(a.created_at) %></time></div>
+  <% } %>
+</section>
+</section>

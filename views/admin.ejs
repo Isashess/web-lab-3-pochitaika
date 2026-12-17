@@ -1,0 +1,40 @@
+<div class="section container">
+<h1>Управление магазином</h1>
+<nav class="pills"><a href="#editor">Книга</a><a href="#users">Пользователи</a><a href="#feedback">Обращения</a></nav>
+<form class="line" action="/admin"><label>Сортировка <select name="sort">
+<% for(const [key,label] of Object.entries({name:'По названию',author:'По автору',price:'Сначала дешёвые','-price':'Сначала дорогие'})){ %>
+<option value="<%= key %>" <%= sort===key?'selected':'' %>><%= label %></option><% } %>
+</select></label><button class="button">Применить</button></form>
+<% for(const b of books){ %><div class="line row"><strong><%= b.name %> · <%= b.price %> ₽</strong>
+<a href="/admin?edit=<%= b.id %>#editor">Изменить</a>
+<form data-api="admin/delete"><input type="hidden" name="id" value="<%= b.id %>"><button>Удалить</button></form></div><% } %>
+<form id="editor" class="section form form-panel" data-api="admin/book">
+<h2><%= edit?'Редактировать книгу':'Добавить книгу' %></h2>
+<input type="hidden" name="id" value="<%= edit?.id %>">
+<label>Название<input name="name" required maxlength="160" value="<%= edit?.name %>"></label>
+<label>Автор<input name="author" required maxlength="100" value="<%= edit?.author %>"></label>
+<label>Цена в рублях<input type="number" min="1" max="1000000" name="price" value="<%= edit?.price %>" required></label>
+<label>Описание<textarea name="description" required maxlength="2000"><%= edit?.description %></textarea></label>
+<label>Жанр<select name="category_id"><% for(const g of genres){ %>
+<option value="<%= g.id %>" <%= edit?.category_id.equals(g.id)?'selected':'' %>><%= g.name %></option><% } %></select></label>
+<label>Издательство<select name="manufacturer_id"><% for(const p of publishers){ %>
+<option value="<%= p.id %>" <%= edit?.manufacturer_id.equals(p.id)?'selected':'' %>><%= p.name %></option><% } %></select></label>
+<label>Обложка<select name="image"><% for(const cover of covers){ %>
+<option value="<%= cover %>" <%= edit?.image===cover?'selected':'' %>><%= cover.split('/').pop() %></option><% } %></select></label>
+<label><input name="available" type="checkbox" <%= !edit || edit.available?'checked':'' %>> В наличии</label>
+<button class="button">Сохранить</button><% if(edit){ %><a href="/admin#editor">Отменить</a><% } %>
+</form>
+<h2 id="users">Пользователи</h2>
+<% for(const u of users){ %><form class="line row" data-api="admin/role">
+<strong><%= u.name %> · <%= u.email %></strong>
+<% if(u.id!==user.id){ %><input type="hidden" name="id" value="<%= u.id %>">
+<select aria-label="Роль" name="role"><option value="user">Читатель</option><option value="admin" <%= u.role==='admin'?'selected':'' %>>Администратор</option></select>
+<button>Сохранить</button><% }else{ %>Мой аккаунт<% } %></form><% } %>
+<h2 id="feedback">Обращения</h2>
+<% if(!feedback.length){ %><p>Обращений пока нет.</p><% } %>
+<% for(const f of feedback){ %><article class="row"><strong><%= f.user_id.name %> · <%= f.subject %></strong>
+<p><%= f.message %> <%= f.rating?f.rating+'/5':'' %></p>
+<form class="line" data-api="admin/status"><input type="hidden" name="id" value="<%= f.id %>">
+<select aria-label="Статус" name="status"><% for(const [key,label] of Object.entries(statuses)){ %>
+<option value="<%= key %>" <%= key===f.status?'selected':'' %>><%= label %></option><% } %></select>
+<button>Сохранить</button></form></article><% } %></div>
